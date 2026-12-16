@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 — Page not found</title>
+  <style>
+    :root {
+      --accent: #12BD05;
+      --accent-soft: rgba(18, 189, 5, 0.55);
+      --aura-1: rgba(18, 189, 5, 0.14);
+      --aura-2: rgba(18, 189, 5, 0.10);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background-color: #ffffff;
+      background-image:
+        radial-gradient(55vw 55vw at 80% 10%, var(--aura-1), transparent 65%),
+        radial-gradient(50vw 50vw at 15% 85%, var(--aura-2), transparent 65%);
+      color: #111827;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      transition: background-image 0.4s ease;
+    }
+
+    main {
+      text-align: center;
+      max-width: 480px;
+      width: 100%;
+    }
+
+    .code {
+      font-size: clamp(76px, 16vw, 108px);
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      color: var(--accent-soft);
+      margin-bottom: 12px;
+      user-select: none;
+      transition: color 0.3s ease;
+    }
+
+    h1 {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #111827;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 14px;
+      line-height: 1.65;
+      color: #6b7280;
+      margin-bottom: 24px;
+    }
+
+    kbd {
+      display: inline-block;
+      padding: 1px 7px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      color: #374151;
+      background: #ffffff;
+      border: 1px solid #d1d5db;
+      border-radius: 5px;
+      box-shadow: 0 1px 1px rgba(0, 0, 0, 0.05);
+      margin: 0 2px;
+    }
+
+    .actions {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-home {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      color: #ffffff;
+      background: #111827;
+      padding: 10px 20px;
+      border-radius: 999px;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .btn-home:hover {
+      background: #000000;
+      transform: translateY(-1px);
+    }
+
+    .btn-color {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      color: #374151;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid #e5e7eb;
+      padding: 9px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-color:hover {
+      border-color: #d1d5db;
+      transform: translateY(-1px);
+    }
+
+    .color-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      transition: background 0.3s ease;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="code" id="code-404">404</div>
+    <h1>Page not found</h1>
+    <p>
+      That link isn't available. Head home, open a random color, or try hitting
+      <kbd>space</kbd> to change your colour.
+    </p>
+    <div class="actions">
+      <a href="/" class="btn-home" id="btn-go-home">Go home</a>
+      <button type="button" class="btn-color" id="btn-random-color" aria-label="Change accent colour">
+        <span class="color-dot" id="color-dot"></span>
+        <span id="color-hex">#12BD05</span>
+      </button>
+    </div>
+  </main>
+
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const hexLabel = document.getElementById('color-hex');
+      const btnColor = document.getElementById('btn-random-color');
+      const btnGoHome = document.getElementById('btn-go-home');
+
+      if (btnGoHome) {
+        btnGoHome.addEventListener('click', async (e) => {
+          e.preventDefault();
+          const returnUrl = sessionStorage.getItem('offlineReturnUrl') || '/';
+          if (!navigator.onLine) {
+            window.location.replace('/404.html?offline=1');
+            return;
+          }
+          try {
+            const checkUrl = returnUrl.startsWith('http') ? returnUrl : '/';
+            const res = await fetch(checkUrl, { method: 'HEAD', cache: 'no-store' });
+            if (!res.ok) throw new Error('Network check failed');
+            sessionStorage.removeItem('offlineReturnUrl');
+            window.location.replace(returnUrl);
+          } catch (_) {
+            window.location.replace('/404.html?offline=1');
+          }
+        });
+      }
+
+      function applyRandomColor() {
+        const hue = Math.floor(Math.random() * 360);
+        const sat = 72 + Math.floor(Math.random() * 20);
+        const light = 42 + Math.floor(Math.random() * 12);
+
+        const c = (1 - Math.abs(2 * (light / 100) - 1)) * (sat / 100);
+        const x = c * (1 - Math.abs(((hue / 60) % 2) - 1));
+        const m = (light / 100) - c / 2;
+        let r1 = 0, g1 = 0, b1 = 0;
+
+        if (hue < 60) [r1, g1, b1] = [c, x, 0];
+        else if (hue < 120) [r1, g1, b1] = [x, c, 0];
+        else if (hue < 180) [r1, g1, b1] = [0, c, x];
+        else if (hue < 240) [r1, g1, b1] = [0, x, c];
+        else if (hue < 300) [r1, g1, b1] = [x, 0, c];
+        else [r1, g1, b1] = [c, 0, x];
+
+        const r = Math.round((r1 + m) * 255);
+        const g = Math.round((g1 + m) * 255);
+        const b = Math.round((b1 + m) * 255);
+
+        const hex = '#' + [r, g, b].map((n) => n.toString(16).padStart(2, '0')).join('').toUpperCase();
+
+        root.style.setProperty('--accent', hex);
+        root.style.setProperty('--accent-soft', `rgba(${r}, ${g}, ${b}, 0.55)`);
+        root.style.setProperty('--aura-1', `rgba(${r}, ${g}, ${b}, 0.14)`);
+        root.style.setProperty('--aura-2', `rgba(${r}, ${g}, ${b}, 0.10)`);
+        hexLabel.textContent = hex;
+      }
+
+      btnColor.addEventListener('click', applyRandomColor);
+      window.addEventListener('keydown', (e) => {
+        if (e.code === 'Space' && !e.repeat) {
+          e.preventDefault();
+          applyRandomColor();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

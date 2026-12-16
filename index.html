@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Korola Leaf | Books seller</title>
+  <meta name="description"
+    content="Discover a world of knowledge, stories, and imagination at our bookstore! We offer thousands of books in like-new condition at incredible prices, with discounts of up to 70% to 80% OFF. Explore thousands of books across a wide range of categories, including Fiction, Romance, Mystery, Thriller, Science, History, Biography, Education, Technology, Self-Help, and many more.Books published from 1947s to the present day. Thousands of categories. - Classic and modern authors." />
+  <meta property="og:title" content="Korola Leaf | Books seller" />
+  <meta property="og:description"
+    content="Caching amazing deals on thousands of pre-loved, like-new books! Explore endless categories, classic and modern authors, and books from 1900 to today, all at 70–80% OFF." />
+  <meta property=" og:type" content="website" />
+  <meta property="og:image" content="./Detail/favicon_io/android-chrome-192x192.webp" />
+  <meta property="og:image" content="./Detail/favicon_io/android-chrome-512x512.webp" />
+  <link rel="stylesheet" href="./styles/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css"
+    integrity="sha512-x9WwyMYBnlXMNQ6kQ/Lyzu1NqIhLQKL5Oq6xByfXuRj7s9CskyCbLv/1IjqzJmXwFXWr0ov6jBV7Qbc0hh9nHg=="
+    crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="icon" type="image/favicon_io" href="./Details/favicon_io/android-chrome-192x192.webp">
+  <link rel="ion" type="image/favicon_io" href="./Details/favicon_io/android-chrome-512x512.webp">
+  <link rel="icon" type="image/favicon_io" href="./Details/favicon_io/apple-touch-icon.webp">
+  <link rel="icon" type="image/favicon_io" href="./Details/favicon_io/favicon-16x16.webp">
+  <link rel="icon" type="image/favicon_io" href="./Details/favicon_io/favicon-32x32.webp">
+  <link rel="icon" type="image/favicon_io" href="./Details/favicon_io/favicon.webp">
+</head>
+
+<body>
+  <main id="app">
+    <!-- Top Bar -->
+    <header id="topbar">
+      <div class="topbar-left">
+        <button id="btn-back"><img src="./Details/favicon_io/android-chrome-192x192.webp"></button>
+        <p>BOKORA<span>LEAF</span></p>
+      </div>
+      <div class="topbar-center">
+        <div id="logo-text">
+          Books 1947 - 2026
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="search-wrap">
+          <input type="search" id="search-input" class="lbl" placeholder="SEARCH" aria-label="Search by title or writer"
+            autocomplete="off" inputmode="search" enterkeyhint="search" />
+          <button id="btn-search-clear" class="lbl" type="button" aria-label="Clear search" hidden>×</button>
+        </div>
+        <button id="btn-cart" class="lbl" type="button" aria-label="View my cart">
+          <i class="fa-solid fa-cart-shopping"></i>
+          <span id="cart-count-badge">0</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Shelf -->
+    <section id="shelf-section" aria-label="VHS shelf">
+      <div id="stage"></div>
+    </section>
+
+    <!-- Play Ring -->
+    <button id="play-ring" aria-label="Open film details">▶</button>
+
+    <!-- Caption -->
+    <div id="caption" aria-live="polite">
+      <div id="caption-title" class="caption-slot"></div>
+      <div id="caption-subtitle" class="caption-slot"></div>
+      <div id="caption-year" class="caption-slot"></div>
+    </div>
+
+    <!-- Nav Arrows -->
+    <button id="arrow-prev" aria-label="Previous film">←</button>
+    <button id="arrow-next" aria-label="Next film">→</button>
+
+    <!-- Footer -->
+    <footer id="footer">
+      <div class="footer-left">
+        <span class="lbl" style="color:var(--muted)">© 2027 KorolaLeaf.<span> All Rights Reserved.</span></span>
+      </div>
+      <div class="footer-links">
+        <a href="#" class="lbl">Refund and Return Policy</a>
+      </div>
+    </footer>
+
+    <!-- Paper Grain -->
+    <div id="paper-grain" aria-hidden="true">
+      <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+        <filter id="grain-filter" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="linearRGB">
+          <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch" result="noise" />
+          <feColorMatrix type="saturate" values="0" in="noise" result="grayNoise" />
+          <feBlend in="SourceGraphic" in2="grayNoise" mode="multiply" result="blend" />
+          <feComposite in="blend" in2="SourceGraphic" operator="in" />
+        </filter>
+        <rect width="100%" height="100%" filter="url(#grain-filter)" opacity="1" />
+      </svg>
+    </div>
+
+    <!-- Detail Modal -->
+    <div id="detail-modal" role="dialog" aria-modal="true" aria-label="Film detail">
+      <div id="modal-inner">
+        <div id="modal-topbar">
+          <div class="topbar-left">
+            <button id="btn-close" class="lbl">✕ Close</button>
+          </div>
+          <div class="topbar-center">
+            <div id="logo-text"
+              style="font-family:'Inter Tight',sans-serif;font-weight:600;font-size:13px;letter-spacing:0.06em;text-transform:uppercase;text-align:center;line-height:1.2;">
+              author name
+              <span style="display:block;font-weight:500;font-size:9px;letter-spacing:0.12em;color:var(--muted)">
+                ? date</span>
+            </div>
+          </div>
+          <div class="topbar-right"></div>
+        </div>
+        <div id="modal-body">
+          <div id="modal-poster">
+            <!-- SVG poster with ink bleed mask -->
+            <svg id="modal-poster-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 960"
+              preserveAspectRatio="xMidYMid slice">
+              <defs>
+                <mask id="ink-mask">
+                  <rect width="500" height="960" fill="black" />
+                  <circle id="ink-b1" cx="150" cy="330" r="0" fill="white" />
+                  <circle id="ink-b2" cx="340" cy="600" r="0" fill="white" />
+                  <circle id="ink-b3" cx="250" cy="120" r="0" fill="white" />
+                  <circle id="ink-b4" cx="90" cy="760" r="0" fill="white" />
+                  <circle id="ink-b5" cx="400" cy="250" r="0" fill="white" />
+                  <circle id="ink-b6" cx="260" cy="860" r="0" fill="white" />
+                  <circle id="ink-b7" cx="230" cy="470" r="0" fill="white" />
+                </mask>
+              </defs>
+              <image id="modal-img" href="" x="0" y="0" width="500" height="960" preserveAspectRatio="xMidYMid slice"
+                mask="url(#ink-mask)" />
+            </svg>
+          </div>
+          <div id="modal-info">
+            <div class="modal-line">
+              <div id="modal-rule" style="display: none;"></div>
+            </div>
+            <div class="modal-line"><span id="modal-title-txt"></span></div>
+            <div class="modal-line">
+              <div id="modal-romaji"></div>
+              <div id="modal-kanji"></div>
+            </div>
+            <div class="modal-line">
+              <div class="modal-meta-row">
+                <span id="modal-year" class="modal-meta-tag"></span>
+                <span id="modal-genre" class="modal-meta-tag"></span>
+                <span id="modal-runtime" class="modal-meta-tag"></span>
+                <span id="modal-price" class="modal-meta-tag"></span>
+              </div>
+            </div>
+            <div class="modal-line">
+              <p id="modal-synopsis"></p>
+            </div>
+            <div class="cart">
+              <button type="button" class="cart-btn modal-minus" aria-label="Decrease quantity">-</button>
+              <span class="cart-btn modal-quantity" aria-live="polite">1</span>
+              <button type="button" class="cart-btn modal-add" aria-label="Increase quantity">+</button>
+              <button type="button" class="cart-btn modal-cart" aria-label="Add to cart"><i
+                  class="fa-solid fa-cart-shopping"></i> ADD TO CART →</button>
+            </div>
+            <div id="modal-cart-feedback" class="lbl" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div id="cart-modal" role="dialog" aria-modal="true" aria-label="My Cart" hidden>
+      <div id="cart-panel">
+        <div id="cart-header">
+          <div class="cart-header-left">
+            <span class="lbl">MY CART</span>
+            <span id="cart-header-count" class="lbl" style="color:var(--muted)">0 ITEMS</span>
+          </div>
+          <button id="btn-cart-close" class="lbl" type="button">✕ Close</button>
+        </div>
+
+        <div id="cart-items-list"></div>
+
+        <div id="cart-footer">
+          <div class="cart-total-row">
+            <span class="lbl">TOTAL</span>
+            <span id="cart-total-price">&#x20B9;0</span>
+          </div>
+          <div class="cart-footer-actions">
+            <button id="btn-clear-cart" class="lbl" type="button">CLEAR CART</button>
+            <button id="btn-checkout" class="lbl" type="button">CHECKOUT →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Probe element for reading --H -->
+    <div id="probe"
+      style="position:fixed;opacity:0;visibility:hidden;pointer-events:none;height:var(--H);width:0;top:0;left:0;">
+    </div>
+
+  </main>
+  <script type="module" src="./javaScripts/script.js"></script>
+</body>
+</html>
