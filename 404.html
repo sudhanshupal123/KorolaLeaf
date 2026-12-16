@@ -164,19 +164,19 @@
       if (btnGoHome) {
         btnGoHome.addEventListener('click', async (e) => {
           e.preventDefault();
-          const returnUrl = sessionStorage.getItem('offlineReturnUrl') || '/';
+          const returnUrl = sessionStorage.getItem('offlineReturnUrl') || './';
           if (!navigator.onLine) {
-            window.location.replace('/404.html?offline=1');
+            window.location.replace('./404.html?offline=1');
             return;
           }
           try {
-            const checkUrl = returnUrl.startsWith('http') ? returnUrl : '/';
+            const checkUrl = returnUrl.startsWith('http') ? returnUrl : './';
             const res = await fetch(checkUrl, { method: 'HEAD', cache: 'no-store' });
             if (!res.ok) throw new Error('Network check failed');
             sessionStorage.removeItem('offlineReturnUrl');
             window.location.replace(returnUrl);
           } catch (_) {
-            window.location.replace('/404.html?offline=1');
+            window.location.replace('./404.html?offline=1');
           }
         });
       }

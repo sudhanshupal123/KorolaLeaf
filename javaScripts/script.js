@@ -47,7 +47,7 @@
         try {
             sessionStorage.setItem('offlineReturnUrl', window.location.href);
         } catch (_) { }
-        window.location.replace('/404.html?offline=1');
+        window.location.replace('./404.html?offline=1');
     }
 
     window.addEventListener('offline', redirectToOffline404);
@@ -1313,8 +1313,19 @@
     let isOrderConfirmed = false;
     let orderJsonFileHandle = null;
 
+    // Set window.KOROLALEAF_API_BASE (e.g. 'https://your-backend.onrender.com') when hosting frontend on GitHub Pages.
+    const API_BASE_URL = (typeof window !== 'undefined' && window.KOROLALEAF_API_BASE)
+        ? String(window.KOROLALEAF_API_BASE).replace(/\/+$/, '')
+        : '';
+
     async function submitOrderToMongoBackend(payload) {
-        const endpoints = ['/api/users'];
+        const isGitHubPages = window.location.hostname.endsWith('github.io');
+        const endpoints = [];
+        if (API_BASE_URL) {
+            endpoints.push(`${API_BASE_URL}/api/users`);
+        } else if (!isGitHubPages) {
+            endpoints.push(new URL('./api/users', window.location.href).href);
+        }
         if (window.location.origin !== 'http://localhost:5500') {
             endpoints.push('http://localhost:5500/api/users');
         }
@@ -1349,6 +1360,9 @@
                     throw err;
                 }
             }
+        }
+        if (isGitHubPages && !API_BASE_URL) {
+            throw new Error('GitHub Pages only hosts static files and cannot run the Node.js /api/users backend. Deploy backend/server.js (e.g. Render/Railway) and set window.KOROLALEAF_API_BASE, or run locally with: npm start');
         }
         throw lastError || new Error('Could not connect to backend server (http://localhost:5500). Start it with: npm start');
     }
