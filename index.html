@@ -76,7 +76,7 @@
         <span class="lbl" style="color:var(--muted)">© 2027 KorolaLeaf.<span> All Rights Reserved.</span></span>
       </div>
       <div class="footer-links">
-        <a href="#" class="lbl">Refund and Return Policy</a>
+        <a href="#refund-policy" id="btn-refund-policy" class="lbl">Refund and Return Policy</a>
       </div>
     </footer>
 
@@ -103,9 +103,8 @@
           <div class="topbar-center">
             <div id="logo-text"
               style="font-family:'Inter Tight',sans-serif;font-weight:600;font-size:13px;letter-spacing:0.06em;text-transform:uppercase;text-align:center;line-height:1.2;">
-              author name
-              <span style="display:block;font-weight:500;font-size:9px;letter-spacing:0.12em;color:var(--muted)">
-                ? date</span>
+              KOROLALEAF
+              <span></span>
             </div>
           </div>
           <div class="topbar-right"></div>
@@ -114,7 +113,7 @@
           <div id="modal-poster">
             <!-- SVG poster with ink bleed mask -->
             <svg id="modal-poster-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 960"
-              preserveAspectRatio="xMidYMid slice">
+              preserveAspectRatio="none">
               <defs>
                 <mask id="ink-mask">
                   <rect width="500" height="960" fill="black" />
@@ -127,7 +126,7 @@
                   <circle id="ink-b7" cx="230" cy="470" r="0" fill="white" />
                 </mask>
               </defs>
-              <image id="modal-img" href="" x="0" y="0" width="500" height="960" preserveAspectRatio="xMidYMid slice"
+              <image id="modal-img" href="" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none"
                 mask="url(#ink-mask)" />
             </svg>
           </div>
@@ -187,6 +186,17 @@
             <button id="btn-checkout" class="lbl" type="button">CHECKOUT →</button>
           </div>
         </div>
+      </div>
+    </div>
+
+    <!-- Refund & Return Policy Modal -->
+    <div id="policy-modal" role="dialog" aria-modal="true" aria-label="Refund and Return Policy" hidden>
+      <div id="policy-panel">
+        <div id="policy-header">
+          <span class="lbl">REFUND AND RETURN POLICY</span>
+          <button id="btn-policy-close" class="lbl" type="button" aria-label="Close policy">✕ Close</button>
+        </div>
+        <div id="policy-body"></div>
       </div>
     </div>
 

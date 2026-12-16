@@ -1650,6 +1650,99 @@
         });
     }
 
+    // ═══════════════════════════════════════════════════════════════
+    //  REFUND & RETURN POLICY MODAL
+    // ═══════════════════════════════════════════════════════════════
+    const POLICY_DATA_URL = './Details/Json/refund_policy.json';
+    const policyLink = document.getElementById('btn-refund-policy');
+    const policyModal = document.getElementById('policy-modal');
+    const policyBody = document.getElementById('policy-body');
+    const btnPolicyClose = document.getElementById('btn-policy-close');
+    let cachedPolicyData = null;
+
+    function closePolicyModal() {
+        if (policyModal) {
+            policyModal.hidden = true;
+        }
+    }
+
+    function renderPolicyContent(data) {
+        if (!policyBody) return;
+        policyBody.innerHTML = '';
+
+        const entries = Array.isArray(data) ? data : (data && typeof data === 'object' ? [data] : []);
+        if (entries.length === 0) {
+            const emptyMsg = document.createElement('p');
+            emptyMsg.className = 'policy-text';
+            emptyMsg.textContent = 'No policy details available.';
+            policyBody.appendChild(emptyMsg);
+            return;
+        }
+
+        entries.forEach((entry) => {
+            if (!entry || typeof entry !== 'object') return;
+            Object.entries(entry).forEach(([key, value]) => {
+                const section = document.createElement('div');
+                section.className = 'policy-section';
+
+                const heading = document.createElement('h3');
+                heading.className = 'policy-heading';
+                heading.textContent = key.replace(/_/g, ' ');
+
+                const text = document.createElement('p');
+                text.className = 'policy-text';
+                text.textContent = String(value ?? '').trim();
+
+                section.appendChild(heading);
+                section.appendChild(text);
+                policyBody.appendChild(section);
+            });
+        });
+    }
+
+    async function openPolicyModal() {
+        if (!policyModal || !policyBody) return;
+        policyModal.hidden = false;
+        if (cachedPolicyData) {
+            renderPolicyContent(cachedPolicyData);
+            return;
+        }
+        policyBody.innerHTML = '<p class="policy-text">Loading policy...</p>';
+        try {
+            const res = await fetch(POLICY_DATA_URL);
+            if (!res.ok) throw new Error('Failed to load policy (' + res.status + ')');
+            cachedPolicyData = await res.json();
+            renderPolicyContent(cachedPolicyData);
+        } catch (err) {
+            policyBody.innerHTML = '';
+            const errEl = document.createElement('p');
+            errEl.className = 'policy-text';
+            errEl.textContent = 'Unable to load refund and return policy.';
+            policyBody.appendChild(errEl);
+            console.error('Error loading refund policy:', err);
+        }
+    }
+
+    if (policyLink) {
+        policyLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            openPolicyModal();
+        });
+    }
+    if (btnPolicyClose) {
+        btnPolicyClose.addEventListener('click', () => closePolicyModal());
+    }
+    if (policyModal) {
+        policyModal.addEventListener('click', (e) => {
+            if (e.target === policyModal) closePolicyModal();
+        });
+    }
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && policyModal && !policyModal.hidden) {
+            closePolicyModal();
+        }
+    });
+
     // Resize & orientation change
     function handleViewportResize() {
         measure();
