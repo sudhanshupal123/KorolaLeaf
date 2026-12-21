@@ -29,30 +29,26 @@ function validateUserPayload(body) {
   const errors = [];
 
   const name = sanitizeText(body.name || body.fullName);
-  const age = Number(body.age);
   const phone = sanitizeText(body.phone).replace(/\D/g, '');
-  const gender = sanitizeText(body.gender);
   const city = sanitizeText(body.city);
   const district = sanitizeText(body.district);
+  const pincode = sanitizeText(body.pincode).replace(/\D/g, '');
   const address = sanitizeText(body.address);
 
   if (name.length < 2 || name.length > 100) {
     errors.push({ field: 'name', message: 'Full name must be between 2 and 100 characters.' });
   }
-  if (!Number.isInteger(age) || age < 1 || age > 120) {
-    errors.push({ field: 'age', message: 'Age must be a whole number between 1 and 120.' });
-  }
   if (!/^[6-9]\d{9}$/.test(phone)) {
     errors.push({ field: 'phone', message: 'Phone number must be a valid 10-digit Indian mobile number (starting with 6-9).' });
-  }
-  if (!['Male', 'Female', 'Other'].includes(gender)) {
-    errors.push({ field: 'gender', message: 'Gender must be Male, Female, or Other.' });
   }
   if (city.length < 2 || city.length > 80) {
     errors.push({ field: 'city', message: 'City must be between 2 and 80 characters.' });
   }
   if (district.length < 2 || district.length > 80) {
     errors.push({ field: 'district', message: 'District must be between 2 and 80 characters.' });
+  }
+  if (pincode && !/^\d{6}$/.test(pincode)) {
+    errors.push({ field: 'pincode', message: 'Pincode must be a 6-digit number.' });
   }
   if (address.length < 5 || address.length > 300) {
     errors.push({ field: 'address', message: 'Address must be between 5 and 300 characters.' });
@@ -62,9 +58,7 @@ function validateUserPayload(body) {
   const now = new Date();
   const data = {
     name,
-    age,
     phone,
-    gender,
     city,
     district,
     address,
@@ -72,6 +66,20 @@ function validateUserPayload(body) {
     dateTime: now.getTime(),
     istDateTime: formatIST(now),
   };
+
+  if (pincode) {
+    data.pincode = pincode;
+  }
+
+  if (body.age !== undefined && body.age !== null && body.age !== '') {
+    const age = Number(body.age);
+    if (Number.isInteger(age) && age >= 1 && age <= 120) {
+      data.age = age;
+    }
+  }
+  if (body.gender && ['Male', 'Female', 'Other'].includes(sanitizeText(body.gender))) {
+    data.gender = sanitizeText(body.gender);
+  }
 
   if (Array.isArray(body.orderItems) && body.orderItems.length > 0) {
     data.orderItems = body.orderItems;
@@ -172,11 +180,10 @@ async function exportUsersToExcel(req, res) {
     const rows = users.map((u) => ({
       ID: u.userId || String(u._id),
       Name: u.name,
-      Age: u.age,
-      Gender: u.gender,
       Phone: u.phone,
       City: u.city,
       District: u.district,
+      Pincode: u.pincode || '',
       Address: u.address,
       'Registration Date and Time': u.istDateTime || formatIST(u.registeredAt || u.dateTime),
     }));
@@ -185,11 +192,10 @@ async function exportUsersToExcel(req, res) {
       header: [
         'ID',
         'Name',
-        'Age',
-        'Gender',
         'Phone',
         'City',
         'District',
+        'Pincode',
         'Address',
         'Registration Date and Time',
       ],

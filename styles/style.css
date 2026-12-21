@@ -156,15 +156,6 @@ body {
     gap: 0;
 }
 
-#topbar .topbar-right {
-    display: flex;
-    gap: 10px;
-    width: 100%;
-    flex-direction: row;
-    justify-content: flex-end;
-    margin-left: 10px;
-}
-
 #btn-back {
     background: transparent;
     border: none;
@@ -192,17 +183,11 @@ body {
 }
 
 .search-wrap {
-    width: 100%;
-    display: inline-flex;
-    align-items: center;
-    border: 1px solid var(--rule);
     background: transparent;
-    height: 21px;
-    padding: 0 6px;
-    gap: 4px;
-    border-radius: 3px;
-    display: grid;
-    grid-template-areas: 1fr;
+    display: flex;
+    border: 1px solid var(--ink);
+    padding: 2px;
+    border-radius: 2px;
 }
 
 #search-input {
@@ -236,11 +221,11 @@ body {
     color: var(--muted);
     font-size: 13px;
     line-height: 1;
-    padding: 0 2px;
     height: 100%;
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    cursor: pointer;
 }
 
 #btn-search-clear[hidden] {
@@ -263,13 +248,11 @@ body {
         font-size: 1rem;
         font-weight: 700;
         color: var(--ink);
-        display: none;
     }
 
     .topbar-left p span {
         color: var(--logo-color);
         font-size: 0.8rem;
-        display: none;
     }
 }
 
@@ -289,13 +272,11 @@ body {
         font-size: 1rem;
         font-weight: 700;
         color: var(--ink);
-        display: none;
     }
 
     .topbar-left p span {
         color: var(--logo-color);
         font-size: 0.8rem;
-        display: none;
     }
 }
 
@@ -663,9 +644,11 @@ body {
     border-bottom: 1px solid rgba(20, 20, 20, 0.12);
 }
 
-#modal-topbar .topbar-right {
-    display: flex;
-    justify-content: flex-end;
+.topbar-right {
+display: grid;
+grid-template-columns: 1fr auto;
+gap: 1rem;
+margin: 0 1rem 0 1rem;
 }
 
 #btn-close {
@@ -794,9 +777,11 @@ body {
     #footer .footer-left .lbl span {
         display: none;
     }
-#modal-topbar{
-    height: 50px;
-}
+
+    #modal-topbar {
+        height: 50px;
+    }
+
     #modal-poster {
         width: 100%;
         max-width: 100dvw;
@@ -812,10 +797,12 @@ body {
         height: 100%;
         margin-top: 0;
     }
-#modal-img{
-    width: 100%;
-    height: 100%;
-}
+
+    #modal-img {
+        width: 100%;
+        height: 100%;
+    }
+
     #modal-title-txt {
         font-size: clamp(26px, 7vw, 36px);
     }

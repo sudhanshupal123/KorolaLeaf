@@ -29,25 +29,18 @@ const userSchema = new mongoose.Schema(
       minlength: [2, 'Name must be at least 2 characters'],
       maxlength: [100, 'Name cannot exceed 100 characters'],
     },
-    age: {
-      type: Number,
-      required: [true, 'Age is required'],
-      min: [1, 'Age must be at least 1'],
-      max: [120, 'Age cannot exceed 120'],
-    },
+   
     phone: {
       type: String,
       required: [true, 'Phone number is required'],
       trim: true,
       match: [/^[6-9]\d{9}$/, 'Phone number must be a valid 10-digit Indian mobile number'],
     },
-    gender: {
+    
+    pincode: {
       type: String,
-      required: [true, 'Gender is required'],
-      enum: {
-        values: ['Male', 'Female', 'Other'],
-        message: 'Gender must be Male, Female, or Other',
-      },
+      trim: true,
+      maxlength: [10, 'Pincode cannot exceed 10 characters'],
     },
     address: {
       type: String,

@@ -354,7 +354,7 @@
         }
 
         let totalAmount = 0;
-        
+
         cart.forEach(item => {
             const unitPrice = Number(item.price) || 0;
             const subtotal = unitPrice * item.quantity;
@@ -679,7 +679,7 @@
         img.src = url;
         storeDownloadedImage(url, img);
         if (typeof img.decode === 'function') {
-            img.decode().catch(() => {});
+            img.decode().catch(() => { });
         }
     }
 
@@ -1327,7 +1327,7 @@
             endpoints.push(new URL('./api/users', window.location.href).href);
         }
         if (window.location.origin !== 'http://localhost:5500') {
-            endpoints.push('http://localhost:5500/api/users');
+            endpoints.push('http://localhost:5500/api/users', 'http://localhost:5501/api/users');
         }
 
         let lastError = null;
@@ -1476,21 +1476,8 @@
             '      <input id="checkout-fullname" type="text" required placeholder="Enter full name" />' +
             '    </div>' +
             '    <div class="checkout-field">' +
-            '      <label for="checkout-age" class="lbl">AGE</label>' +
-            '      <input id="checkout-age" type="number" min="1" max="120" required placeholder="Enter age" />' +
-            '    </div>' +
-            '    <div class="checkout-field">' +
             '      <label for="checkout-phone" class="lbl">PHONE NO</label>' +
             '      <input id="checkout-phone" minlength="10" maxlength="10" type="tel" required placeholder="Enter 10-digit phone number" />' +
-            '    </div>' +
-            '    <div class="checkout-field">' +
-            '      <label for="checkout-gender" class="lbl">GENDER</label>' +
-            '      <select id="checkout-gender" required>' +
-            '        <option value="">Select gender</option>' +
-            '        <option value="Male">Male</option>' +
-            '        <option value="Female">Female</option>' +
-            '        <option value="Other">Other</option>' +
-            '      </select>' +
             '    </div>' +
             '    <div class="checkout-field">' +
             '      <label for="checkout-city" class="lbl">CITY</label>' +
@@ -1499,6 +1486,10 @@
             '    <div class="checkout-field">' +
             '      <label for="checkout-district" class="lbl">DISTRICT</label>' +
             '      <input id="checkout-district" type="text" required placeholder="Enter district" />' +
+            '    </div>' +
+            '    <div class="checkout-field">' +
+            '      <label for="checkout-pincode" class="lbl">PINCODE</label>' +
+            '      <input id="checkout-pincode" minlength="6" maxlength="6" type="text" inputmode="numeric" required placeholder="Enter Pincode" />' +
             '    </div>' +
             '    <div class="checkout-field">' +
             '      <label for="checkout-address" class="lbl">ADDRESS</label>' +
@@ -1524,14 +1515,12 @@
             checkoutForm.addEventListener('submit', async (e) => {
                 e.preventDefault();
                 const fullName = checkoutModal.querySelector('#checkout-fullname').value.trim();
-                const ageRaw = checkoutModal.querySelector('#checkout-age').value.trim();
-                const age = Number(ageRaw);
                 let phone = checkoutModal.querySelector('#checkout-phone').value.replace(/\D/g, '').trim();
                 if (phone.length === 12 && phone.startsWith('91')) phone = phone.slice(2);
                 if (phone.length === 11 && phone.startsWith('0')) phone = phone.slice(1);
-                const gender = checkoutModal.querySelector('#checkout-gender').value.trim();
                 const city = checkoutModal.querySelector('#checkout-city').value.trim();
                 const district = checkoutModal.querySelector('#checkout-district').value.trim();
+                const pincode = checkoutModal.querySelector('#checkout-pincode').value.trim();
                 const address = checkoutModal.querySelector('#checkout-address').value.trim();
 
                 const placeBtn = checkoutModal.querySelector('#btn-order-place');
@@ -1543,11 +1532,10 @@
 
                 const fieldErrors = [];
                 if (fullName.length < 2) fieldErrors.push('Full Name (at least 2 characters)');
-                if (!ageRaw || !Number.isInteger(age) || age < 1 || age > 120) fieldErrors.push('Age (1–120)');
                 if (!/^[6-9]\d{9}$/.test(phone)) fieldErrors.push('Phone No (10-digit Indian mobile starting with 6–9)');
-                if (!['Male', 'Female', 'Other'].includes(gender)) fieldErrors.push('Gender');
                 if (city.length < 2) fieldErrors.push('City (at least 2 characters)');
                 if (district.length < 2) fieldErrors.push('District (at least 2 characters)');
+                if (!/^\d{6}$/.test(pincode)) fieldErrors.push('Pincode (6 digits)');
                 if (address.length < 5) fieldErrors.push('Address (at least 5 characters)');
 
                 if (fieldErrors.length > 0) {
@@ -1572,11 +1560,10 @@
 
                 const payload = {
                     name: fullName,
-                    age,
                     phone,
-                    gender,
                     city,
                     district,
+                    pincode,
                     address,
                     dateTime: Date.now(),
                     orderItems,
@@ -1612,7 +1599,7 @@
                 const panel = checkoutModal.querySelector('#checkout-panel');
                 if (panel) {
                     const orderIdNote = savedOrder && (savedOrder.userId || savedOrder._id)
-                        ? 'Registration ID #' + (savedOrder.userId || savedOrder._id) + ' saved to MongoDB.'
+                        ? 'Registration ID #' + (savedOrder.userId || savedOrder._id)
                         : 'Registration saved to MongoDB.';
                     const istNote = savedOrder && savedOrder.istDateTime
                         ? ' (' + savedOrder.istDateTime + ' IST)'
