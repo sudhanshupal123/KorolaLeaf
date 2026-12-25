@@ -1,7 +1,7 @@
 {
   "name": "books-user-registration-system",
   "version": "1.0.0",
-  "description": "Online User Registration and Data Management System with MongoDB Atlas, Admin 2FA via Gmail OTP, and Excel Export",
+  "description": "Online User Registration and Data Management System with MongoDB Atlas and Excel Export",
   "main": "backend/server.js",
   "scripts": {
     "start": "node backend/server.js",

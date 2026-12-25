@@ -7,9 +7,7 @@ const mongoose = require('mongoose');
 require('dotenv').config({ path: path.resolve(__dirname, '../.env') });
 
 const connectDB = require('./config/db');
-const { ensureDefaultAdmin } = require('./controllers/adminController');
 const userRoutes = require('./routes/userRoutes');
-const adminRoutes = require('./routes/adminRoutes');
 
 const app = express();
 const PORT = Number(process.env.PORT) || 5500;
@@ -53,7 +51,6 @@ app.get('/api/health', (req, res) => {
 });
 
 app.use('/api/users', userRoutes);
-app.use('/api/admin', adminRoutes);
 
 const rootDir = path.resolve(__dirname, '..');
 const notFoundPage = path.join(rootDir, '404.html');
@@ -82,17 +79,14 @@ app.use((err, req, res, next) => {
 
 async function startServer() {
   try {
-    const dbReady = await connectDB();
-    if (dbReady) {
-      await ensureDefaultAdmin();
-    }
+    await connectDB();
   } catch (err) {
     console.error('[Startup] Continuing without active DB connection:', err.message);
   }
 
   const server = app.listen(PORT, () => {
     console.log(`[Server] Running on http://localhost:${PORT}`);
-    console.log(`[Server] Main App & Admin Portal: http://localhost:${PORT}/`);
+    console.log(`[Server] Main App: http://localhost:${PORT}/`);
   });
 
   server.on('error', (err) => {

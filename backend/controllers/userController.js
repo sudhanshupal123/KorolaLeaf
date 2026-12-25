@@ -1,7 +1,6 @@
 const mongoose = require('mongoose');
 const XLSX = require('xlsx');
 const User = require('../models/User');
-const Admin = require('../models/Admin');
 const { formatIST } = require('../models/User');
 const { getLastDbError } = require('../config/db');
 
@@ -238,32 +237,6 @@ async function updateDeliveryStatus(req, res) {
   try {
     const { id } = req.params;
     const status = req.body && req.body.deliveryStatus === 'Pending' ? 'Pending' : 'Delivered';
-
-    if (status === 'Pending') {
-      const adminPassword = String((req.body && req.body.adminPassword) || '');
-      if (!adminPassword) {
-        return res.status(401).json({
-          success: false,
-          message: 'Admin password is required to mark an order back to Pending.',
-        });
-      }
-
-      const envPass = process.env.ADMIN_PASSWORD || '';
-      let passwordValid = Boolean(envPass) && adminPassword === envPass;
-      if (!passwordValid && req.admin && req.admin.id) {
-        const admin = await Admin.findById(req.admin.id);
-        if (admin) {
-          passwordValid = await admin.comparePassword(adminPassword);
-        }
-      }
-
-      if (!passwordValid) {
-        return res.status(401).json({
-          success: false,
-          message: 'Incorrect admin password.',
-        });
-      }
-    }
 
     const query = mongoose.Types.ObjectId.isValid(id) ? { _id: id } : { userId: id };
 
